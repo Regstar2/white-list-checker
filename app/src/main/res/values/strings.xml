@@ -626,4 +626,6 @@
     <string name="whitelist_availability_chart_transitions">Включения и выключения по дням</string>
     <string name="whitelist_availability_chart_top_unstable">Самые нестабильные цели</string>
     <string name="whitelist_availability_chart_top_available">Цели с наибольшей доступностью</string>
+    <string name="active_monitoring_notification_no_result">Нет результата проверки</string>
+    <string name="active_monitoring_notification_already_running">Другая проверка уже выполняется</string>
 </resources>

@@ -58,7 +58,7 @@ Current stable APK: `WhiteListChecker-v1.0.0-release.apk`. Its checksum is publi
 - statistics export to CSV/JSON/TXT;
 - local Android notifications;
 - background checks through WorkManager;
-- active monitoring through a foreground service;
+- active monitoring through a foreground service; upcoming v1.0.1 adds the latest measurement status and a colored dot to the existing notification (the status-bar icon remains monochrome; the dot depends on the Android template);
 - personal Telegram notifications and commands through a user-owned Worker;
 - asynchronous and manual update checks through the official GitHub Releases source;
 - stable/prerelease filtering for update checks;

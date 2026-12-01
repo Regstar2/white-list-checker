@@ -689,4 +689,6 @@
     <string name="report_not_available">—</string>
     <string name="public_service_copy_link_code">Copy link code</string>
     <string name="public_service_link_code_copied">Link code copied</string>
+    <string name="active_monitoring_notification_no_result">No check result yet</string>
+    <string name="active_monitoring_notification_already_running">Another check is already running</string>
 </resources>
