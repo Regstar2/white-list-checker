@@ -8,9 +8,9 @@ import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.util.Log
 import android.os.Build
 import android.os.IBinder
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -35,8 +35,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.math.roundToInt
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.math.roundToInt
 
 class ActiveMonitoringService : Service() {
 
@@ -84,7 +84,8 @@ class ActiveMonitoringService : Service() {
     }
 
     private fun startMonitoring() {
-        if (indicator.stopped || monitoringJob?.isActive == true) return
+        if (indicator.stopped || monitoringJob?.isActive == true || indicator.isChecking || checkNowJob?.isActive == true) return
+        ready = false
         startForegroundWithState(ActiveMonitoringState.STARTING, null)
         monitoringJob = serviceScope.launch {
             val repository = appContainer.activeMonitoringRepository
@@ -97,7 +98,6 @@ class ActiveMonitoringService : Service() {
                     appContainer.backgroundCheckScheduler.cancel()
                 }
                 repository.saveState(ActiveMonitoringState.RUNNING)
-                settings = repository.getSettings()
                 startTelegramCommandsIfNeeded()
                 ready = true
                 while (!indicator.stopped) {
@@ -187,10 +187,16 @@ class ActiveMonitoringService : Service() {
         if (indicator.stopped) return
         Log.w(TAG, "Active monitoring failed", exception)
         startForegroundWithState(ActiveMonitoringState.ERROR, settings)
-        appContainer.activeMonitoringRepository.saveState(
-            state = ActiveMonitoringState.ERROR,
-            error = exception.message ?: exception.javaClass.simpleName,
-        )
+        try {
+            appContainer.activeMonitoringRepository.saveState(
+                state = ActiveMonitoringState.ERROR,
+                error = exception.message ?: exception.javaClass.simpleName,
+            )
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (persistenceError: Exception) {
+            Log.w(TAG, "Failed to persist monitoring error", persistenceError)
+        }
     }
 
     private fun stopFromUser() {
@@ -211,6 +217,10 @@ class ActiveMonitoringService : Service() {
         serviceScope.launch {
             try {
                 stopMonitoring(finalState, reason)
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+                Log.w(TAG, "Failed to persist monitoring stop", exception)
             } finally {
                 stopSelf()
             }
@@ -263,12 +273,14 @@ class ActiveMonitoringService : Service() {
         val presentation = monitoringStatusPresentation(measurement?.state)
         val status = getString(presentation.labelRes)
         val phase = monitoringPhaseLabel(state, alreadyRunning)
+        val title = if (state == ActiveMonitoringState.ERROR) phase else status
+        val summary = if (state == ActiveMonitoringState.ERROR) status else phase
         val time = measurement?.let {
             getString(R.string.active_monitoring_notification_last_check, it.checkedAtMillis.toDisplayDateTime())
         }
         val interval = settings?.normalizedIntervalMinutes ?: ActiveMonitoringSettings.DEFAULT_INTERVAL_MINUTES
         val details = listOfNotNull(
-            phase,
+            summary,
             time,
             getString(R.string.active_monitoring_notification_interval, interval),
         ).joinToString("\n")
@@ -279,8 +291,8 @@ class ActiveMonitoringService : Service() {
         )
             .setSmallIcon(R.drawable.ic_stat_whitelist)
             .setLargeIcon(statusDot(presentation.colorRes))
-            .setContentTitle(status)
-            .setContentText(listOfNotNull(phase, time).joinToString(" · "))
+            .setContentTitle(title)
+            .setContentText(listOfNotNull(summary, time).joinToString(" · "))
             .setStyle(NotificationCompat.BigTextStyle().bigText(details))
             .setShowWhen(measurement != null)
             .setPriority(NotificationCompat.PRIORITY_LOW)
