@@ -12,20 +12,24 @@ class ActiveMonitoringIndicatorTest {
     @Test
     fun mapsAllStatesAndMissingResultToDistinctLabelsAndSemanticColors() {
         val cases = mapOf(
-            null to MonitoringStatusPresentation(R.string.active_monitoring_notification_no_result, R.color.monitoring_indicator_neutral),
-            WhitelistState.UNKNOWN to MonitoringStatusPresentation(R.string.home_result_state_unknown, R.color.monitoring_indicator_neutral),
-            WhitelistState.WHITELIST_OFF to MonitoringStatusPresentation(R.string.home_result_state_whitelist_off, R.color.monitoring_indicator_green),
-            WhitelistState.WHITELIST_ON to MonitoringStatusPresentation(R.string.home_result_state_whitelist_on, R.color.monitoring_indicator_red),
-            WhitelistState.NO_MOBILE_INTERNET to MonitoringStatusPresentation(R.string.home_result_state_no_mobile_internet, R.color.monitoring_indicator_red),
-            WhitelistState.MOBILE_DNS_FAILURE to MonitoringStatusPresentation(R.string.home_result_state_mobile_dns_failure, R.color.monitoring_indicator_orange),
-            WhitelistState.PARTIAL_PROBLEM to MonitoringStatusPresentation(R.string.home_result_state_partial_problem, R.color.monitoring_indicator_orange),
-            WhitelistState.CELLULAR_NETWORK_UNAVAILABLE to MonitoringStatusPresentation(R.string.home_result_state_cellular_unavailable, R.color.monitoring_indicator_neutral),
+            null to MonitoringStatusPresentation(R.string.active_monitoring_notification_no_result, R.color.monitoring_indicator_neutral, R.drawable.ic_stat_network_unknown),
+            WhitelistState.UNKNOWN to MonitoringStatusPresentation(R.string.home_result_state_unknown, R.color.monitoring_indicator_neutral, R.drawable.ic_stat_network_unknown),
+            WhitelistState.WHITELIST_OFF to MonitoringStatusPresentation(R.string.home_result_state_whitelist_off, R.color.monitoring_indicator_green, R.drawable.ic_stat_network_available),
+            WhitelistState.WHITELIST_ON to MonitoringStatusPresentation(R.string.home_result_state_whitelist_on, R.color.monitoring_indicator_red, R.drawable.ic_stat_network_unavailable),
+            WhitelistState.NO_MOBILE_INTERNET to MonitoringStatusPresentation(R.string.home_result_state_no_mobile_internet, R.color.monitoring_indicator_red, R.drawable.ic_stat_network_unavailable),
+            WhitelistState.MOBILE_DNS_FAILURE to MonitoringStatusPresentation(R.string.home_result_state_mobile_dns_failure, R.color.monitoring_indicator_orange, R.drawable.ic_stat_network_warning),
+            WhitelistState.PARTIAL_PROBLEM to MonitoringStatusPresentation(R.string.home_result_state_partial_problem, R.color.monitoring_indicator_orange, R.drawable.ic_stat_network_warning),
+            WhitelistState.CELLULAR_NETWORK_UNAVAILABLE to MonitoringStatusPresentation(R.string.home_result_state_cellular_unavailable, R.color.monitoring_indicator_neutral, R.drawable.ic_stat_network_unknown),
         )
         assertEquals(WhitelistState.entries.toSet(), cases.keys.filterNotNull().toSet())
         cases.forEach { (state, expected) ->
-            assertEquals(expected, monitoringStatusPresentation(state))
+            val presentation = monitoringStatusPresentation(state)
+            assertEquals(expected, presentation)
+            assertEquals(expected.statusIconRes, presentation.smallIconRes(true))
+            assertEquals(R.drawable.ic_stat_whitelist, presentation.smallIconRes(false))
         }
         assertEquals(cases.size, cases.values.map { it.labelRes }.toSet().size)
+        assertEquals(4, cases.values.map { it.statusIconRes }.toSet().size)
     }
 
     @Test
@@ -40,9 +44,11 @@ class ActiveMonitoringIndicatorTest {
         assertTrue(indicator.isChecking)
         assertNull(indicator.beginCheck())
         assertEquals(measurement, indicator.measurement)
+        assertEquals(R.drawable.ic_stat_network_available, monitoringStatusPresentation(indicator.measurement?.state).smallIconRes(true))
         assertTrue(indicator.alreadyRunning(second))
         assertFalse(indicator.isChecking)
         assertEquals(measurement, indicator.measurement)
+        assertEquals(R.drawable.ic_stat_network_available, monitoringStatusPresentation(indicator.measurement?.state).smallIconRes(true))
     }
 
     @Test
@@ -81,6 +87,7 @@ class ActiveMonitoringIndicatorTest {
         indicator.complete(requireNotNull(indicator.beginCheck()), MonitoringMeasurement(WhitelistState.WHITELIST_OFF, 100L))
         assertTrue(indicator.fail(requireNotNull(indicator.beginCheck())))
         assertNull(indicator.measurement)
+        assertEquals(R.drawable.ic_stat_network_unknown, monitoringStatusPresentation(indicator.measurement?.state).smallIconRes(true))
         assertFalse(indicator.isChecking)
         val recovered = MonitoringMeasurement(WhitelistState.WHITELIST_ON, 200L)
         assertTrue(indicator.complete(requireNotNull(indicator.beginCheck()), recovered))

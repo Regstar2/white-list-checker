@@ -11,18 +11,22 @@ internal data class MonitoringMeasurement(
 internal data class MonitoringStatusPresentation(
     val labelRes: Int,
     val colorRes: Int,
-)
+    val statusIconRes: Int,
+) {
+    fun smallIconRes(enabled: Boolean): Int =
+        if (enabled) statusIconRes else R.drawable.ic_stat_whitelist
+}
 
 internal fun monitoringStatusPresentation(state: WhitelistState?): MonitoringStatusPresentation =
     when (state) {
-        null -> MonitoringStatusPresentation(R.string.active_monitoring_notification_no_result, R.color.monitoring_indicator_neutral)
-        WhitelistState.UNKNOWN -> MonitoringStatusPresentation(R.string.home_result_state_unknown, R.color.monitoring_indicator_neutral)
-        WhitelistState.WHITELIST_OFF -> MonitoringStatusPresentation(R.string.home_result_state_whitelist_off, R.color.monitoring_indicator_green)
-        WhitelistState.WHITELIST_ON -> MonitoringStatusPresentation(R.string.home_result_state_whitelist_on, R.color.monitoring_indicator_red)
-        WhitelistState.NO_MOBILE_INTERNET -> MonitoringStatusPresentation(R.string.home_result_state_no_mobile_internet, R.color.monitoring_indicator_red)
-        WhitelistState.MOBILE_DNS_FAILURE -> MonitoringStatusPresentation(R.string.home_result_state_mobile_dns_failure, R.color.monitoring_indicator_orange)
-        WhitelistState.PARTIAL_PROBLEM -> MonitoringStatusPresentation(R.string.home_result_state_partial_problem, R.color.monitoring_indicator_orange)
-        WhitelistState.CELLULAR_NETWORK_UNAVAILABLE -> MonitoringStatusPresentation(R.string.home_result_state_cellular_unavailable, R.color.monitoring_indicator_neutral)
+        null -> MonitoringStatusPresentation(R.string.active_monitoring_notification_no_result, R.color.monitoring_indicator_neutral, R.drawable.ic_stat_network_unknown)
+        WhitelistState.UNKNOWN -> MonitoringStatusPresentation(R.string.home_result_state_unknown, R.color.monitoring_indicator_neutral, R.drawable.ic_stat_network_unknown)
+        WhitelistState.WHITELIST_OFF -> MonitoringStatusPresentation(R.string.home_result_state_whitelist_off, R.color.monitoring_indicator_green, R.drawable.ic_stat_network_available)
+        WhitelistState.WHITELIST_ON -> MonitoringStatusPresentation(R.string.home_result_state_whitelist_on, R.color.monitoring_indicator_red, R.drawable.ic_stat_network_unavailable)
+        WhitelistState.NO_MOBILE_INTERNET -> MonitoringStatusPresentation(R.string.home_result_state_no_mobile_internet, R.color.monitoring_indicator_red, R.drawable.ic_stat_network_unavailable)
+        WhitelistState.MOBILE_DNS_FAILURE -> MonitoringStatusPresentation(R.string.home_result_state_mobile_dns_failure, R.color.monitoring_indicator_orange, R.drawable.ic_stat_network_warning)
+        WhitelistState.PARTIAL_PROBLEM -> MonitoringStatusPresentation(R.string.home_result_state_partial_problem, R.color.monitoring_indicator_orange, R.drawable.ic_stat_network_warning)
+        WhitelistState.CELLULAR_NETWORK_UNAVAILABLE -> MonitoringStatusPresentation(R.string.home_result_state_cellular_unavailable, R.color.monitoring_indicator_neutral, R.drawable.ic_stat_network_unknown)
     }
 
 /** Session-local notification state; all transitions are confined to the service main dispatcher. */

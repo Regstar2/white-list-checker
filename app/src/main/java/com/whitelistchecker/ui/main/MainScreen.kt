@@ -171,6 +171,7 @@ fun MainScreen(
             onBack = viewModel::navigateBack,
             onThemeModeChange = viewModel::updateThemeMode,
             onLanguageChange = viewModel::updateLanguage,
+            onShowNetworkStatusIconChange = viewModel::updateShowNetworkStatusIcon,
         )
         AppScreen.ABOUT -> AboutScreen(
             updateUiState = appUpdateUiState,

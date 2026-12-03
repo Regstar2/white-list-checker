@@ -33,6 +33,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicBoolean
@@ -46,6 +50,14 @@ class ActiveMonitoringService : Service() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val indicator = ActiveMonitoringIndicator()
     private var ready = false
+    private var showNetworkStatusIcon = false
+    private var publishedNotification: PublishedNotification? = null
+
+    private data class PublishedNotification(
+        val state: ActiveMonitoringState,
+        val settings: ActiveMonitoringSettings?,
+        val alreadyRunning: Boolean,
+    )
     private var checkNowJob: Job? = null
     private var monitoringJob: Job? = null
     private var telegramCommandsJob: Job? = null
@@ -54,6 +66,21 @@ class ActiveMonitoringService : Service() {
         super.onCreate()
         running.set(true)
         appContainer.channelManager.ensureChannelsCreated()
+        serviceScope.launch {
+            appContainer.userSettingsRepository.observeSettings()
+                .map { it.showNetworkStatusIcon }
+                .distinctUntilChanged()
+                .catch { error -> Log.w(TAG, "Failed to observe network status icon preference", error) }
+                .collect { enabled ->
+                    if (showNetworkStatusIcon != enabled) {
+                        showNetworkStatusIcon = enabled
+                        // Reuse the last published phase and measurement, never trigger another check.
+                        publishedNotification?.let { current ->
+                            startForegroundWithState(current.state, current.settings, current.alreadyRunning)
+                        }
+                    }
+                }
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -77,6 +104,7 @@ class ActiveMonitoringService : Service() {
 
     override fun onDestroy() {
         indicator.stop()
+        publishedNotification = null
         running.set(false)
         serviceScope.cancel()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -209,6 +237,7 @@ class ActiveMonitoringService : Service() {
     private fun requestStop(finalState: ActiveMonitoringState, reason: String) {
         if (indicator.stopped) return
         indicator.stop()
+        publishedNotification = null
         ready = false
         monitoringJob?.cancel()
         checkNowJob?.cancel()
@@ -262,6 +291,7 @@ class ActiveMonitoringService : Service() {
         } else {
             startForeground(ONGOING_NOTIFICATION_ID, notification)
         }
+        publishedNotification = PublishedNotification(state, settings, alreadyRunning)
     }
 
     private fun buildNotification(
@@ -289,7 +319,7 @@ class ActiveMonitoringService : Service() {
             this,
             LocalNotificationChannelManager.ACTIVE_MONITORING_CHANNEL_ID,
         )
-            .setSmallIcon(R.drawable.ic_stat_whitelist)
+            .setSmallIcon(presentation.smallIconRes(showNetworkStatusIcon))
             .setLargeIcon(statusDot(presentation.colorRes))
             .setContentTitle(title)
             .setContentText(listOfNotNull(summary, time).joinToString(" · "))
