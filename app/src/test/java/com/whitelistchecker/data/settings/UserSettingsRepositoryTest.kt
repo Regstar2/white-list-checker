@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -24,6 +25,7 @@ class UserSettingsRepositoryTest {
 
         assertEquals(AppThemeMode.SYSTEM, settings.themeMode)
         assertEquals(AppLanguage.SYSTEM, settings.language)
+        assertFalse(settings.showNetworkStatusIcon)
     }
 
     @Test
@@ -51,6 +53,22 @@ class UserSettingsRepositoryTest {
     }
 
     @Test
+    fun networkStatusIconPersistsBothValuesWithoutChangingAppearance() = runTest {
+        val dataStore = FakePreferencesDataStore()
+        val repository = UserSettingsRepository(dataStore)
+        repository.setThemeMode(AppThemeMode.DARK)
+        repository.setLanguage(AppLanguage.ENGLISH)
+
+        for (enabled in listOf(true, false)) {
+            repository.setShowNetworkStatusIcon(enabled)
+            val settings = UserSettingsRepository(dataStore).getSettings()
+            assertEquals(enabled, settings.showNetworkStatusIcon)
+            assertEquals(AppThemeMode.DARK, settings.themeMode)
+            assertEquals(AppLanguage.ENGLISH, settings.language)
+        }
+    }
+
+    @Test
     fun addingUserSettings_doesNotClearExistingPreferences() = runTest {
         val existingKey = booleanPreferencesKey("existing_value")
         val dataStore = FakePreferencesDataStore()
@@ -61,6 +79,8 @@ class UserSettingsRepositoryTest {
         val repository = UserSettingsRepository(dataStore)
         repository.setThemeMode(AppThemeMode.DARK)
         repository.setLanguage(AppLanguage.ENGLISH)
+
+        repository.setShowNetworkStatusIcon(true)
 
         assertTrue(dataStore.current()[existingKey] == true)
     }

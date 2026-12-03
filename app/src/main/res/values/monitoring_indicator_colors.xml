@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="monitoring_indicator_green">#26834A</color>
+    <color name="monitoring_indicator_red">#D34444</color>
+    <color name="monitoring_indicator_orange">#B86B14</color>
+    <color name="monitoring_indicator_neutral">#777777</color>
+</resources>

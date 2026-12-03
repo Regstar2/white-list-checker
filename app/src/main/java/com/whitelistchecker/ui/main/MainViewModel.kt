@@ -320,6 +320,12 @@ class MainViewModel(
         }
     }
 
+    fun updateShowNetworkStatusIcon(enabled: Boolean) {
+        viewModelScope.launch {
+            userSettingsRepository.setShowNetworkStatusIcon(enabled)
+        }
+    }
+
     fun updateLanguage(language: AppLanguage) {
         viewModelScope.launch {
             userSettingsRepository.setLanguage(language)

@@ -58,7 +58,7 @@ Current stable APK: `WhiteListChecker-v1.0.0-release.apk`. Its checksum is publi
 - statistics export to CSV/JSON/TXT;
 - local Android notifications;
 - background checks through WorkManager;
-- active monitoring through a foreground service;
+- active monitoring through a foreground service; upcoming v1.0.1 adds the latest measurement status and a colored dot to the existing notification; Settings optionally replaces the monitoring icon with one of four status symbols (check, cross, warning triangle, dash). The status-bar icon color and rendering depend on Android and the device interface; on the tested Xiaomi with HyperOS 2.0, select Settings → Notifications & status bar → Notification style → Android to display status symbols rather than app icons;
 - personal Telegram notifications and commands through a user-owned Worker;
 - asynchronous and manual update checks through the official GitHub Releases source;
 - stable/prerelease filtering for update checks;
@@ -286,6 +286,23 @@ Do not attach tokens, Relay Secrets, `chat_id`, private logs, or other sensitive
 - WorkManager does not guarantee exact execution times;
 - Android may restrict foreground services;
 - personal Telegram requires the user's own Worker and Telegram bot.
+
+### Active monitoring indicator (v1.0.1)
+
+Enable the indicator under Settings → Notifications → Network status in status bar. It is off by default. It represents the latest completed active monitoring measurement, not instantaneous internet availability. The previous result remains visible during a new check; the notification shade contains the measurement time and exact status.
+
+| Symbol | Color in notification content | Meaning |
+| --- | --- | --- |
+| Check mark | Green | No whitelist indicators detected |
+| Cross | Red | Whitelist indicators or no mobile internet |
+| Warning triangle | Orange | DNS or partial availability problem |
+| Dash | Gray | No result, unknown status, or cellular network unavailable for checking |
+
+- Android controls small-icon rendering: the symbol may be monochrome, system-tinted, or replaced by the app icon. The app cannot guarantee color in the status bar.
+- On the tested Xiaomi 2109119DG (Android 14, HyperOS 2.0), the Classic notification style replaces the symbol with the app icon. Select system Settings → Notifications & status bar → Notification style → Android to display the symbols. All four shapes were verified in that mode, with monochrome rendering. Settings and behavior may differ on other models.
+- The system may hide the indicator when the status bar is crowded, notification icons are disabled, or notifications are denied. The colored dot in the expanded notification also depends on the system template; text remains the primary source of the exact status.
+- The indicator only operates while active monitoring is running. Android may stop or restrict the service; the indicator does not prove continuous monitoring or guarantee access to every resource.
+- The app does not change system settings automatically. No root, overlay, or extra permissions specific to the indicator are required.
 
 ## License
 
