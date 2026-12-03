@@ -2,6 +2,5 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
-    <path android:pathData="M12,2.5 A9.5,9.5 0,1 1,12,21.5 A9.5,9.5 0,1 1,12,2.5 Z" android:fillColor="#00000000" android:strokeColor="@color/monitoring_indicator_red" android:strokeWidth="2.4" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:pathData="M8,8 L16,16 M16,8 L8,16" android:fillColor="#00000000" android:strokeColor="@color/monitoring_indicator_red" android:strokeWidth="2.2" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M5.5,5.5 L18.5,18.5 M18.5,5.5 L5.5,18.5" android:fillColor="#00000000" android:strokeColor="@color/monitoring_indicator_red" android:strokeWidth="3.4" android:strokeLineCap="round" android:strokeLineJoin="round" />
 </vector>

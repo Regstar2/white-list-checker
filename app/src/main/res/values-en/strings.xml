@@ -693,5 +693,5 @@
     <string name="active_monitoring_notification_already_running">Another check is already running</string>
     <string name="settings_notifications_title">Notifications</string>
     <string name="settings_network_status_icon">Network status in status bar</string>
-    <string name="settings_network_status_icon_hint">Replaces the active monitoring icon with a symbol of the latest result. Color depends on Android and the device interface.</string>
+    <string name="settings_network_status_icon_hint">Replaces the active monitoring icon with a symbol of the latest result. Color depends on the system. On Xiaomi, choose the Android notification style if the app icon is displayed.</string>
 </resources>

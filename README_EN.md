@@ -58,7 +58,7 @@ Current stable APK: `WhiteListChecker-v1.0.0-release.apk`. Its checksum is publi
 - statistics export to CSV/JSON/TXT;
 - local Android notifications;
 - background checks through WorkManager;
-- active monitoring through a foreground service; upcoming v1.0.1 adds the latest measurement status and a colored dot to the existing notification; Settings optionally replaces the monitoring icon with one of four status symbols (check, cross, exclamation mark, circle). The status-bar icon color and rendering depend on Android and the device interface;
+- active monitoring through a foreground service; upcoming v1.0.1 adds the latest measurement status and a colored dot to the existing notification; Settings optionally replaces the monitoring icon with one of four status symbols (check, cross, warning triangle, dash). The status-bar icon color and rendering depend on Android and the device interface; on the tested Xiaomi with HyperOS 2.0, select Settings → Notifications & status bar → Notification style → Android to display status symbols rather than app icons;
 - personal Telegram notifications and commands through a user-owned Worker;
 - asynchronous and manual update checks through the official GitHub Releases source;
 - stable/prerelease filtering for update checks;
