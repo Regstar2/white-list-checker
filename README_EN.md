@@ -32,7 +32,9 @@ The stable release includes the local-first refactor, Room migration `7 -> 8` wi
 
 The home screen also reflects the current UI: six primary quick actions form a balanced grid, while About is opened through the compact information icon in the header.
 
-Current stable APK: `WhiteListChecker-v1.0.0-release.apk`. Its checksum is published next to the APK in `SHA256SUMS.txt`.
+Version `v1.0.1` adds the active monitoring indicator. See the [release notes](docs/releases/v1.0.1_EN.md).
+
+The APK for this version is `WhiteListChecker-v1.0.1-release.apk`. Its checksum is published next to the APK in `SHA256SUMS.txt`.
 
 ## Screenshots
 
@@ -58,7 +60,7 @@ Current stable APK: `WhiteListChecker-v1.0.0-release.apk`. Its checksum is publi
 - statistics export to CSV/JSON/TXT;
 - local Android notifications;
 - background checks through WorkManager;
-- active monitoring through a foreground service; upcoming v1.0.1 adds the latest measurement status and a colored dot to the existing notification; Settings optionally replaces the monitoring icon with one of four status symbols (check, cross, warning triangle, dash). The status-bar icon color and rendering depend on Android and the device interface; on the tested Xiaomi with HyperOS 2.0, select Settings → Notifications & status bar → Notification style → Android to display status symbols rather than app icons;
+- active monitoring through a foreground service; v1.0.1 adds the latest measurement status and a colored dot to the existing notification; Settings optionally replaces the monitoring icon with one of four status symbols (check, cross, warning triangle, dash). The status-bar icon color and rendering depend on Android and the device interface; on the tested Xiaomi with HyperOS 2.0, select Settings → Notifications & status bar → Notification style → Android to display status symbols rather than app icons;
 - personal Telegram notifications and commands through a user-owned Worker;
 - asynchronous and manual update checks through the official GitHub Releases source;
 - stable/prerelease filtering for update checks;
@@ -69,7 +71,7 @@ Current stable APK: `WhiteListChecker-v1.0.0-release.apk`. Its checksum is publi
 
 ### Stable build
 
-Download `WhiteListChecker-v1.0.0-release.apk` from [release v1.0.0](https://github.com/Regstar2/white-list-checker/releases/tag/v1.0.0) and install it using Android.
+Download `WhiteListChecker-v1.0.1-release.apk` from [release v1.0.1](https://github.com/Regstar2/white-list-checker/releases/tag/v1.0.1) and install it using Android.
 
 After launch, select **Check mobile network**. Cellular data must be available; Wi‑Fi may remain enabled.
 
@@ -89,10 +91,10 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 ## Installation
 
-For normal installation, use APKs only from the project's [official GitHub Releases](https://github.com/Regstar2/white-list-checker/releases). For `v1.0.0`, the file is:
+For normal installation, use APKs only from the project's [official GitHub Releases](https://github.com/Regstar2/white-list-checker/releases). For `v1.0.1`, the file is:
 
 ```text
-WhiteListChecker-v1.0.0-release.apk
+WhiteListChecker-v1.0.1-release.apk
 ```
 
 The checksum is provided in `SHA256SUMS.txt` in the same release.

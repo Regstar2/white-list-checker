@@ -24,8 +24,8 @@
 minSdk      = 26
 compileSdk  = 35
 targetSdk   = 35
-versionCode = 26
-versionName = 1.0.0
+versionCode = 27
+versionName = 1.0.1
 ```
 
 ## Архитектурные причины выбора
