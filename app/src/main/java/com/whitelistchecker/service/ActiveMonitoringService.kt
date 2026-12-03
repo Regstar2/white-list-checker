@@ -5,6 +5,8 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.content.res.Configuration
+import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -20,6 +22,7 @@ import com.whitelistchecker.WhitelistCheckerApplication
 import com.whitelistchecker.domain.checkrun.CheckExecutionResult
 import com.whitelistchecker.domain.model.ActiveMonitoringSettings
 import com.whitelistchecker.domain.model.ActiveMonitoringState
+import com.whitelistchecker.domain.model.AppLanguage
 import com.whitelistchecker.domain.model.history.CheckTriggerType
 import com.whitelistchecker.domain.notifications.ActiveMonitoringIndicator
 import com.whitelistchecker.domain.notifications.LocalNotificationChannelManager
@@ -39,6 +42,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Locale
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.roundToInt
 
@@ -51,6 +55,7 @@ class ActiveMonitoringService : Service() {
     private val indicator = ActiveMonitoringIndicator()
     private var ready = false
     private var showNetworkStatusIcon = false
+    private var notificationLanguage = AppLanguage.SYSTEM
     private var publishedNotification: PublishedNotification? = null
 
     private data class PublishedNotification(
@@ -68,12 +73,13 @@ class ActiveMonitoringService : Service() {
         appContainer.channelManager.ensureChannelsCreated()
         serviceScope.launch {
             appContainer.userSettingsRepository.observeSettings()
-                .map { it.showNetworkStatusIcon }
+                .map { it.showNetworkStatusIcon to it.language }
                 .distinctUntilChanged()
-                .catch { error -> Log.w(TAG, "Failed to observe network status icon preference", error) }
-                .collect { enabled ->
-                    if (showNetworkStatusIcon != enabled) {
+                .catch { error -> Log.w(TAG, "Failed to observe monitoring notification preferences", error) }
+                .collect { (enabled, language) ->
+                    if (showNetworkStatusIcon != enabled || notificationLanguage != language) {
                         showNetworkStatusIcon = enabled
+                        notificationLanguage = language
                         // Reuse the last published phase and measurement, never trigger another check.
                         publishedNotification?.let { current ->
                             startForegroundWithState(current.state, current.settings, current.alreadyRunning)
@@ -301,18 +307,19 @@ class ActiveMonitoringService : Service() {
     ): android.app.Notification {
         val measurement = indicator.measurement
         val presentation = monitoringStatusPresentation(measurement?.state)
-        val status = getString(presentation.labelRes)
-        val phase = monitoringPhaseLabel(state, alreadyRunning)
+        val textContext = notificationTextContext()
+        val status = textContext.getString(presentation.labelRes)
+        val phase = monitoringPhaseLabel(textContext, state, alreadyRunning)
         val title = if (state == ActiveMonitoringState.ERROR) phase else status
         val summary = if (state == ActiveMonitoringState.ERROR) status else phase
         val time = measurement?.let {
-            getString(R.string.active_monitoring_notification_last_check, it.checkedAtMillis.toDisplayDateTime())
+            textContext.getString(R.string.active_monitoring_notification_last_check, it.checkedAtMillis.toDisplayDateTime())
         }
         val interval = settings?.normalizedIntervalMinutes ?: ActiveMonitoringSettings.DEFAULT_INTERVAL_MINUTES
         val details = listOfNotNull(
             summary,
             time,
-            getString(R.string.active_monitoring_notification_interval, interval),
+            textContext.getString(R.string.active_monitoring_notification_interval, interval),
         ).joinToString("\n")
 
         val builder = NotificationCompat.Builder(
@@ -331,12 +338,12 @@ class ActiveMonitoringService : Service() {
             .setContentIntent(openAppPendingIntent())
             .addAction(
                 R.drawable.ic_home_sync,
-                getString(R.string.active_monitoring_action_check_now),
+                textContext.getString(R.string.active_monitoring_action_check_now),
                 servicePendingIntent(ACTION_CHECK_NOW, REQUEST_CHECK_NOW),
             )
             .addAction(
                 R.drawable.ic_home_error,
-                getString(R.string.active_monitoring_action_stop),
+                textContext.getString(R.string.active_monitoring_action_stop),
                 servicePendingIntent(ACTION_STOP, REQUEST_STOP),
             )
         measurement?.let { builder.setWhen(it.checkedAtMillis) }
@@ -353,9 +360,21 @@ class ActiveMonitoringService : Service() {
         return bitmap
     }
 
-    private fun monitoringPhaseLabel(state: ActiveMonitoringState, alreadyRunning: Boolean): String {
-        if (alreadyRunning) return getString(R.string.active_monitoring_notification_already_running)
-        return getString(when (state) {
+    // A Service does not inherit the localized Compose Activity context.
+    private fun notificationTextContext(): Context {
+        val configuration = Configuration(resources.configuration).apply {
+            if (notificationLanguage == AppLanguage.SYSTEM) {
+                setLocales(Resources.getSystem().configuration.locales)
+            } else {
+                setLocale(Locale.forLanguageTag(notificationLanguage.languageTag))
+            }
+        }
+        return createConfigurationContext(configuration)
+    }
+
+    private fun monitoringPhaseLabel(context: Context, state: ActiveMonitoringState, alreadyRunning: Boolean): String {
+        if (alreadyRunning) return context.getString(R.string.active_monitoring_notification_already_running)
+        return context.getString(when (state) {
             ActiveMonitoringState.STARTING -> R.string.active_monitoring_state_starting
             ActiveMonitoringState.RUNNING -> R.string.active_monitoring_state_running
             ActiveMonitoringState.CHECKING -> R.string.active_monitoring_state_checking
