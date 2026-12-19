@@ -67,7 +67,8 @@ fun RegstarButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     variant: RegstarButtonVariant = RegstarButtonVariant.Primary,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    leadingIcon: (@Composable () -> Unit)? = null,
 ) {
     val p = LocalRegstarPalette.current
     val fill = when {
@@ -99,7 +100,13 @@ fun RegstarButton(
                 .padding(horizontal = RegstarMetrics.buttonHorizontalPadding.dp, vertical = 8.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text(text = text, style = MaterialTheme.typography.labelLarge, color = contentColor)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (leadingIcon != null) {
+                    leadingIcon()
+                    Spacer(Modifier.width(8.dp))
+                }
+                Text(text = text, style = MaterialTheme.typography.labelLarge, color = contentColor)
+            }
         }
     }
 }

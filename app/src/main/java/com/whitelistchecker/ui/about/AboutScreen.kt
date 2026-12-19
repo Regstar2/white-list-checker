@@ -13,7 +13,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -71,6 +73,9 @@ fun AboutScreen(
             RegstarButton(
                 text = stringResource(R.string.about_support),
                 variant = RegstarButtonVariant.Support,
+                leadingIcon = {
+                    Icon(Icons.Filled.Favorite, contentDescription = null, modifier = Modifier.size(20.dp))
+                },
                 onClick = { context.openAboutLink(BOOSTY_URL) },
                 modifier = Modifier.fillMaxWidth(),
             )
