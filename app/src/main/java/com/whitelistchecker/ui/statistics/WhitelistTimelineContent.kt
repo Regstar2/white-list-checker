@@ -12,15 +12,17 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -126,14 +128,14 @@ private fun PeriodNavigator(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            OutlinedButton(
+            OutlinedIconButton(
+                shape = MaterialTheme.shapes.medium,
                 onClick = { onSelectedDateChange(selectedPeriod.shift(selectedDate, -1)) },
                 modifier = Modifier
                     .width(52.dp)
-                    .defaultMinSize(minHeight = 48.dp)
-                    .semantics { contentDescription = previousDescription },
+                    .defaultMinSize(minHeight = 48.dp),
             ) {
-                Text("<")
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, previousDescription)
             }
             TextButton(
                 onClick = onPickDate,
@@ -149,15 +151,15 @@ private fun PeriodNavigator(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            OutlinedButton(
+            OutlinedIconButton(
+                shape = MaterialTheme.shapes.medium,
                 onClick = { onSelectedDateChange(selectedPeriod.shift(selectedDate, 1)) },
                 enabled = selectedPeriod.isBeforeCurrent(selectedDate, currentDate),
                 modifier = Modifier
                     .width(52.dp)
-                    .defaultMinSize(minHeight = 48.dp)
-                    .semantics { contentDescription = nextDescription },
+                    .defaultMinSize(minHeight = 48.dp),
             ) {
-                Text(">")
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, nextDescription)
             }
         }
         if (!isCurrentPeriod) {

@@ -5,13 +5,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -61,10 +59,9 @@ fun LastCheckResultCard(
     val accentColor = model.tone.accentColor()
 
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 244.dp),
-        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         colors = CardDefaults.cardColors(
             containerColor = containerColor,
             contentColor = contentColor,
@@ -73,8 +70,8 @@ fun LastCheckResultCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(13.dp),
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ResultHeader(
                 model = model,
@@ -84,7 +81,7 @@ fun LastCheckResultCard(
             )
 
             if (model.localCount != null && model.foreignCount != null) {
-                Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     GroupCountRow(
                         label = stringResource(R.string.home_result_local_checks),
                         count = model.localCount,
@@ -102,7 +99,6 @@ fun LastCheckResultCard(
                 TextButton(
                     onClick = onOpenDetails,
                     modifier = Modifier.align(Alignment.End),
-                    colors = ButtonDefaults.textButtonColors(contentColor = accentColor),
                 ) {
                     Text(stringResource(R.string.home_result_details))
                 }
@@ -205,7 +201,7 @@ private fun ResultMeta(
         }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (checkedAtMillis != null) {
             val ageLabel = LastCheckAgeFormatter.formatAge(
                 resources = resources,
@@ -267,7 +263,7 @@ private fun HomeNetworkLabelUiModel.toDisplayText(): String {
 @Composable
 private fun HomeResultTone.accentColor(): Color {
     return when (this) {
-        HomeResultTone.SUCCESS -> MaterialTheme.colorScheme.primary
+        HomeResultTone.SUCCESS -> io.github.regstar2.designsystem.LocalRegstarPalette.current.success
         HomeResultTone.WARNING -> MaterialTheme.colorScheme.tertiary
         HomeResultTone.ERROR -> MaterialTheme.colorScheme.error
         HomeResultTone.NEUTRAL -> MaterialTheme.colorScheme.primary

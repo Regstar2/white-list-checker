@@ -1,13 +1,13 @@
 package com.whitelistchecker.ui.autocheck
 
+import io.github.regstar2.designsystem.RegstarButton
+import io.github.regstar2.designsystem.RegstarButtonVariant
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -140,9 +140,12 @@ private fun ActiveIntervalEditor(
             )
         },
     )
-    OutlinedButton(onClick = onSaveInterval, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.autocheck_save_interval))
-    }
+    RegstarButton(
+        text = stringResource(R.string.autocheck_save_interval),
+        variant = RegstarButtonVariant.Secondary,
+        onClick = onSaveInterval,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 @Composable
@@ -154,42 +157,64 @@ private fun ActiveActions(
 ) {
     when (state) {
         ActiveMonitoringState.STOPPED -> {
-            Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.autocheck_start))
-            }
+            RegstarButton(
+                text = stringResource(R.string.autocheck_start),
+                onClick = onStart,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
         ActiveMonitoringState.STOPPED_BY_SYSTEM,
         ActiveMonitoringState.ERROR,
         -> {
-            Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.autocheck_start_again))
-            }
+            RegstarButton(
+                text = stringResource(R.string.autocheck_start_again),
+                onClick = onStart,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
         ActiveMonitoringState.STARTING -> {
-            Button(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.autocheck_starting))
-            }
+            RegstarButton(
+                text = stringResource(R.string.autocheck_starting),
+                onClick = {},
+                enabled = false,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
         ActiveMonitoringState.RUNNING -> {
-            OutlinedButton(onClick = onRunCheckNow, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.autocheck_check_now))
-            }
-            OutlinedButton(onClick = onStop, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.autocheck_stop))
-            }
+            RegstarButton(
+                text = stringResource(R.string.autocheck_check_now),
+                variant = RegstarButtonVariant.Secondary,
+                onClick = onRunCheckNow,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            RegstarButton(
+                text = stringResource(R.string.autocheck_stop),
+                variant = RegstarButtonVariant.Secondary,
+                onClick = onStop,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
         ActiveMonitoringState.CHECKING -> {
-            Button(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.autocheck_checking_now))
-            }
-            OutlinedButton(onClick = onStop, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.autocheck_stop))
-            }
+            RegstarButton(
+                text = stringResource(R.string.autocheck_checking_now),
+                onClick = {},
+                enabled = false,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            RegstarButton(
+                text = stringResource(R.string.autocheck_stop),
+                variant = RegstarButtonVariant.Secondary,
+                onClick = onStop,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
         ActiveMonitoringState.STOPPING -> {
-            Button(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.autocheck_stopping))
-            }
+            RegstarButton(
+                text = stringResource(R.string.autocheck_stopping),
+                onClick = {},
+                enabled = false,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }

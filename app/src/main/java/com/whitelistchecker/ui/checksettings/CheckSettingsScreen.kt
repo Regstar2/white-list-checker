@@ -1,5 +1,7 @@
 package com.whitelistchecker.ui.checksettings
 
+import io.github.regstar2.designsystem.RegstarButton
+import io.github.regstar2.designsystem.RegstarButtonVariant
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,11 +11,9 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
+import io.github.regstar2.designsystem.RegstarTabs
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -53,18 +53,14 @@ fun CheckSettingsScreen(
     var selectedTab by remember { mutableIntStateOf(TAB_SITES) }
 
     ScreenScaffold(title = stringResource(R.string.check_settings_title), onBack = onBack) {
-        TabRow(selectedTabIndex = selectedTab) {
-            Tab(
-                selected = selectedTab == TAB_SITES,
-                onClick = { selectedTab = TAB_SITES },
-                text = { Text(stringResource(R.string.check_settings_tab_sites)) },
-            )
-            Tab(
-                selected = selectedTab == TAB_DNS,
-                onClick = { selectedTab = TAB_DNS },
-                text = { Text(stringResource(R.string.check_settings_tab_dns)) },
-            )
-        }
+        RegstarTabs(
+            labels = listOf(
+                stringResource(R.string.check_settings_tab_sites),
+                stringResource(R.string.check_settings_tab_dns),
+            ),
+            selectedIndex = selectedTab,
+            onSelect = { selectedTab = it },
+        )
 
         if (selectedTab == TAB_SITES) {
             SitesSettings(
@@ -157,14 +153,20 @@ private fun SitesSettings(
             }
         }
     } else {
-        OutlinedButton(onClick = { showAddForm = true }, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.check_settings_add_site))
-        }
+        RegstarButton(
+            text = stringResource(R.string.check_settings_add_site),
+            variant = RegstarButtonVariant.Secondary,
+            onClick = { showAddForm = true },
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 
-    OutlinedButton(onClick = onResetTargets, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.check_settings_reset_sites))
-    }
+    RegstarButton(
+        text = stringResource(R.string.check_settings_reset_sites),
+        variant = RegstarButtonVariant.Secondary,
+        onClick = onResetTargets,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 @Composable
@@ -272,14 +274,20 @@ private fun DnsSettings(
             }
         }
     } else {
-        OutlinedButton(onClick = { showAddForm = true }, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.check_settings_add_dns))
-        }
+        RegstarButton(
+            text = stringResource(R.string.check_settings_add_dns),
+            variant = RegstarButtonVariant.Secondary,
+            onClick = { showAddForm = true },
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 
-    OutlinedButton(onClick = onResetDns, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.check_settings_reset_dns))
-    }
+    RegstarButton(
+        text = stringResource(R.string.check_settings_reset_dns),
+        variant = RegstarButtonVariant.Secondary,
+        onClick = onResetDns,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 @Composable
@@ -436,4 +444,3 @@ private fun validateDns(
 }
 
 private const val TAB_SITES = 0
-private const val TAB_DNS = 1

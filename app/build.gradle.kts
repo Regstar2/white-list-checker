@@ -38,8 +38,8 @@ android {
         applicationId = "com.whitelistchecker"
         minSdk = 26
         targetSdk = 35
-        versionCode = 27
-        versionName = "1.0.1"
+        versionCode = 30
+        versionName = "1.0.4"
     }
 
     signingConfigs {

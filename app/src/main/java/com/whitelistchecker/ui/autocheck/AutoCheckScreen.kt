@@ -1,8 +1,6 @@
 package com.whitelistchecker.ui.autocheck
 
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
-import androidx.compose.material3.Text
+import io.github.regstar2.designsystem.RegstarTabs
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,15 +40,11 @@ fun AutoCheckScreen(
     var selectedTab by rememberSaveable { mutableStateOf(AutoCheckTab.BACKGROUND) }
 
     ScreenScaffold(title = stringResource(R.string.autocheck_title), onBack = onBack) {
-        TabRow(selectedTabIndex = AutoCheckTab.entries.indexOf(selectedTab)) {
-            AutoCheckTab.entries.forEach { tab ->
-                Tab(
-                    selected = selectedTab == tab,
-                    onClick = { selectedTab = tab },
-                    text = { Text(stringResource(tab.titleRes())) },
-                )
-            }
-        }
+        RegstarTabs(
+            labels = AutoCheckTab.entries.map { stringResource(it.titleRes()) },
+            selectedIndex = AutoCheckTab.entries.indexOf(selectedTab),
+            onSelect = { selectedTab = AutoCheckTab.entries[it] },
+        )
 
         when (selectedTab) {
             AutoCheckTab.BACKGROUND -> BackgroundCheckTab(

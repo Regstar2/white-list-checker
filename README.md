@@ -32,9 +32,9 @@ WhiteListChecker проверяет локальные и внешние сай�
 
 Главный экран также приведён к текущему UI: шесть основных быстрых действий образуют симметричную сетку, а переход в «О приложении» находится в компактной иконке в правой части шапки.
 
-Версия `v1.0.1` добавляет индикатор активного мониторинга. Подробности: [описание релиза](docs/releases/v1.0.1.md).
+Версия `v1.0.4` обновляет интерфейс и добавляет кнопку поддержки разработчика. Подробности: [описание релиза](docs/releases/v1.0.4.md).
 
-Актуальный APK для этой версии: `WhiteListChecker-v1.0.1-release.apk`. Контрольная сумма публикуется рядом с APK в `SHA256SUMS.txt`.
+Актуальный APK для этой версии: `WhiteListChecker-v1.0.4-release.apk`. Контрольная сумма публикуется рядом с APK в `SHA256SUMS.txt`.
 
 ## Скриншоты
 
@@ -71,7 +71,7 @@ WhiteListChecker проверяет локальные и внешние сай�
 
 ### Готовая стабильная версия
 
-Скачайте `WhiteListChecker-v1.0.1-release.apk` из [релиза v1.0.1](https://github.com/Regstar2/white-list-checker/releases/tag/v1.0.1) и установите его средствами Android.
+Скачайте `WhiteListChecker-v1.0.4-release.apk` из [релиза v1.0.4](https://github.com/Regstar2/white-list-checker/releases/tag/v1.0.4) и установите его средствами Android.
 
 После запуска нажмите **«Проверить мобильную сеть»**. Мобильные данные должны быть доступны; Wi‑Fi можно оставить включённым.
 
@@ -91,10 +91,10 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 ## Установка
 
-Для обычной установки используйте APK только из [официальных GitHub Releases](https://github.com/Regstar2/white-list-checker/releases). Для `v1.0.1` это файл:
+Для обычной установки используйте APK только из [официальных GitHub Releases](https://github.com/Regstar2/white-list-checker/releases). Для `v1.0.4` это файл:
 
 ```text
-WhiteListChecker-v1.0.1-release.apk
+WhiteListChecker-v1.0.4-release.apk
 ```
 
 Контрольная сумма находится в `SHA256SUMS.txt` того же релиза.

@@ -1,9 +1,9 @@
 package com.whitelistchecker.ui.notifications
 
+import io.github.regstar2.designsystem.RegstarButton
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -70,13 +70,12 @@ fun TelegramQueueScreen(
             }
         }
 
-        Button(
+        RegstarButton(
+            text = stringResource(R.string.notifications_retry_queue),
             onClick = onRetryQueue,
             enabled = !uiState.isFlushingTelegramQueue && uiState.pendingReportsCount > 0,
             modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(stringResource(R.string.notifications_retry_queue))
-        }
+        )
         TextButton(
             onClick = { confirmClear = true },
             enabled = !uiState.isFlushingTelegramQueue && uiState.pendingReportsCount > 0,

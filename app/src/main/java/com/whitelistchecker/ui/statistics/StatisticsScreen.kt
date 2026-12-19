@@ -1,5 +1,10 @@
 package com.whitelistchecker.ui.statistics
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.Icon
+import io.github.regstar2.designsystem.RegstarButton
+import io.github.regstar2.designsystem.RegstarButtonVariant
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -9,14 +14,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -89,9 +92,11 @@ fun StatisticsScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.statistics_retry))
-                    }
+                    RegstarButton(
+                        text = stringResource(R.string.statistics_retry),
+                        onClick = onRetry,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
             }
             is StatisticsUiState.Content -> {
@@ -176,15 +181,15 @@ private fun StatisticsContent(
         if (uiState.whitelistTimelineEmpty || timeline == null || selectedTimelinePeriod == null) {
             WhitelistTimelineEmptyContent()
             TechnicalStatisticsNavigationCard(onOpenDiagnostics = onOpenDiagnostics)
-            OutlinedButton(
+            RegstarButton(
+                text = stringResource(R.string.statistics_export_button),
+                variant = RegstarButtonVariant.Secondary,
                 onClick = {},
                 enabled = false,
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 48.dp),
-            ) {
-                Text(stringResource(R.string.statistics_export_button))
-            }
+            )
         } else {
             WhitelistStatusHeroCard(
                 dashboard = timeline,
@@ -215,15 +220,15 @@ private fun StatisticsContent(
                 onResetCurrentPeriod = { selectedDate = currentDate },
             )
             TechnicalStatisticsNavigationCard(onOpenDiagnostics = onOpenDiagnostics)
-            OutlinedButton(
+            RegstarButton(
+                text = stringResource(R.string.statistics_export_button),
+                variant = RegstarButtonVariant.Secondary,
                 onClick = { showExportSheet = true },
                 enabled = timeline.samples.isNotEmpty(),
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 48.dp),
-            ) {
-                Text(stringResource(R.string.statistics_export_button))
-            }
+            )
         }
     }
 
@@ -450,7 +455,7 @@ private fun TechnicalStatisticsNavigationCard(onOpenDiagnostics: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Text(">", style = MaterialTheme.typography.titleMedium)
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
             }
         }
     }
@@ -504,14 +509,13 @@ private fun StatisticsExportBottomSheet(
             subtitle = stringResource(R.string.statistics_export_all_history_hint),
             onClick = { onScopeChange(ExportScopeChoice.ALL_HISTORY) },
         )
-        Button(
+        RegstarButton(
+            text = stringResource(R.string.statistics_export_confirm),
             onClick = onExport,
             modifier = Modifier
                 .fillMaxWidth()
                 .defaultMinSize(minHeight = 48.dp),
-        ) {
-            Text(stringResource(R.string.statistics_export_confirm))
-        }
+        )
     }
 }
 

@@ -1,15 +1,15 @@
 package com.whitelistchecker.ui.autocheck
 
+import io.github.regstar2.designsystem.RegstarButton
+import io.github.regstar2.designsystem.RegstarButtonVariant
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -69,16 +69,18 @@ internal fun BackgroundCheckTab(
             selectedPolicy = uiState.backgroundCheckSettings.notificationPolicy,
             onPolicyChange = onNotificationPolicyChange,
         )
-        Button(
+        RegstarButton(
+            text = stringResource(R.string.autocheck_save),
             onClick = onSave,
             enabled = uiState.backgroundCheckSettings.enabled && !uiState.isSavingBackgroundSettings,
             modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(stringResource(R.string.autocheck_save))
-        }
-        OutlinedButton(onClick = onRunNow, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.autocheck_check_now))
-        }
+        )
+        RegstarButton(
+            text = stringResource(R.string.autocheck_check_now),
+            variant = RegstarButtonVariant.Secondary,
+            onClick = onRunNow,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 
     BackgroundStatusSummary(

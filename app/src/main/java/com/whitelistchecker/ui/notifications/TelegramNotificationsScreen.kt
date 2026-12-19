@@ -1,5 +1,6 @@
 package com.whitelistchecker.ui.notifications
 
+import io.github.regstar2.designsystem.RegstarButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,7 +10,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -139,13 +139,12 @@ fun TelegramNotificationsScreen(
         }
 
         AppCard(title = stringResource(R.string.notifications_check_title)) {
-            Button(
+            RegstarButton(
+                text = stringResource(R.string.notifications_send_test_message),
                 onClick = onSendTestMessage,
                 enabled = !uiState.isSendingTelegramTest && !uiState.isSendingCheckReport,
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.notifications_send_test_message))
-            }
+            )
             SettingsNavigationRow(
                 title = stringResource(R.string.notifications_send_last_report),
                 subtitle = uiState.lastTelegramSendMessage,
