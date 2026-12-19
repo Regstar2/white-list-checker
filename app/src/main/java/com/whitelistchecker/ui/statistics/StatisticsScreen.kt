@@ -1,5 +1,8 @@
 package com.whitelistchecker.ui.statistics
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.Icon
 import io.github.regstar2.designsystem.RegstarButton
 import io.github.regstar2.designsystem.RegstarButtonVariant
 import android.widget.Toast
@@ -452,7 +455,7 @@ private fun TechnicalStatisticsNavigationCard(onOpenDiagnostics: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Text(">", style = MaterialTheme.typography.titleMedium)
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
             }
         }
     }

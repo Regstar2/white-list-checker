@@ -3,6 +3,9 @@ package com.whitelistchecker.ui.about
 import io.github.regstar2.designsystem.RegstarButton
 import io.github.regstar2.designsystem.RegstarButtonVariant
 import android.app.Activity
+import android.content.Context
+import android.widget.Toast
+import androidx.compose.foundation.layout.heightIn
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -26,7 +29,6 @@ import androidx.compose.ui.unit.dp
 import com.whitelistchecker.BuildConfig
 import com.whitelistchecker.R
 import com.whitelistchecker.ui.components.AppCard
-import com.whitelistchecker.ui.components.CompactDetailRow
 import com.whitelistchecker.ui.components.ScreenScaffold
 import com.whitelistchecker.ui.feedback.FeedbackDestination
 import com.whitelistchecker.ui.feedback.openFeedbackForm
@@ -34,6 +36,7 @@ import com.whitelistchecker.ui.update.AppUpdateUiState
 import com.whitelistchecker.ui.update.messageRes
 import com.whitelistchecker.ui.update.openOfficialRelease
 
+private const val BOOSTY_URL = "https://boosty.to/regstar/donate"
 private const val GITHUB_URL = "https://github.com/Regstar2/white-list-checker"
 
 @Composable
@@ -58,32 +61,18 @@ fun AboutScreen(
         }
 
         AppCard(title = null) {
-            CompactDetailRow(
-                label = stringResource(R.string.about_version),
-                value = BuildConfig.VERSION_NAME,
-            )
+            AboutDetail(R.string.about_version, BuildConfig.VERSION_NAME)
+            AboutDetail(R.string.about_license, stringResource(R.string.about_license_mit))
             AboutLinkRow(
                 title = stringResource(R.string.about_source_code),
                 value = stringResource(R.string.about_github),
-                onClick = {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL)).apply {
-                        addCategory(Intent.CATEGORY_BROWSABLE)
-                        if (context !is Activity) {
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
-                    }
-                    try {
-                        context.startActivity(intent)
-                    } catch (_: ActivityNotFoundException) {
-                        Unit
-                    } catch (_: SecurityException) {
-                        Unit
-                    }
-                },
+                onClick = { context.openAboutLink(GITHUB_URL) },
             )
-            CompactDetailRow(
-                label = stringResource(R.string.about_license),
-                value = stringResource(R.string.about_license_mit),
+            RegstarButton(
+                text = stringResource(R.string.about_support),
+                variant = RegstarButtonVariant.Support,
+                onClick = { context.openAboutLink(BOOSTY_URL) },
+                modifier = Modifier.fillMaxWidth(),
             )
         }
 
@@ -213,6 +202,32 @@ fun AboutScreen(
     }
 }
 
+private fun Context.openAboutLink(url: String) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+        addCategory(Intent.CATEGORY_BROWSABLE)
+        if (this@openAboutLink !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    try {
+        startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(this, R.string.about_link_error, Toast.LENGTH_SHORT).show()
+    } catch (_: SecurityException) {
+        Toast.makeText(this, R.string.about_link_error, Toast.LENGTH_SHORT).show()
+    }
+}
+
+@Composable
+private fun AboutDetail(@androidx.annotation.StringRes label: Int, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 32.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(label), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
 @Composable
 private fun AboutLinkRow(
     title: String,
@@ -222,7 +237,8 @@ private fun AboutLinkRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick)
+            .heightIn(min = 48.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -230,15 +246,11 @@ private fun AboutLinkRow(
             text = title,
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.weight(1f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = value,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
         Icon(
             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,

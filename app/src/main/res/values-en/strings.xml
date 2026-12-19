@@ -145,6 +145,8 @@
     <string name="settings_language_system">System</string>
     <string name="settings_language_russian">Russian</string>
     <string name="settings_language_english">English</string>
+    <string name="about_support">Support the developer</string>
+    <string name="about_link_error">Could not open the link</string>
     <string name="about_title">About</string>
     <string name="about_description">WhiteListChecker checks mobile network availability and detects signs of a possible whitelist mode.</string>
     <string name="about_version">Version</string>

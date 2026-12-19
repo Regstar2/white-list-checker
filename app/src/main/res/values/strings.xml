@@ -152,6 +152,8 @@
     <string name="settings_language_russian">Русский</string>
     <string name="settings_language_english">English</string>
 
+    <string name="about_support">Поддержать разработчика</string>
+    <string name="about_link_error">Не удалось открыть ссылку</string>
     <string name="about_title">О приложении</string>
     <string name="about_description">WhiteListChecker проверяет доступность мобильной сети и определяет признаки возможного режима белых списков.</string>
     <string name="about_version">Версия</string>

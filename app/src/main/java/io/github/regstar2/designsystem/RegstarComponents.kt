@@ -5,6 +5,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -175,7 +176,7 @@ fun RegstarTabs(
     Row(modifier.horizontalScroll(rememberScrollState())) {
         labels.forEachIndexed { index, label ->
             val active = selectedIndex == index
-            Column {
+            Column(Modifier.width(IntrinsicSize.Max)) {
                 Surface(
                     onClick = { onSelect(index) },
                     modifier = Modifier.semantics {
