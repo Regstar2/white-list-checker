@@ -44,7 +44,7 @@ fun HomeScreen(
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp, vertical = 16.dp)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(22.dp),
+            verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             HomeHeader(onOpenAbout = { onOpenScreen(AppScreen.ABOUT) })
 
@@ -54,14 +54,14 @@ fun HomeScreen(
                 onOpenDetails = { onOpenScreen(AppScreen.DIAGNOSTICS) },
             )
 
-            QuickActionsSection(onOpenScreen = onOpenScreen)
-
-            uiState.errorMessage?.let { ErrorCard(it) }
-
             CheckMobileNetworkButton(
                 isChecking = uiState.isChecking,
                 onClick = onCheckMobileNetwork,
             )
+
+            QuickActionsSection(onOpenScreen = onOpenScreen)
+
+            uiState.errorMessage?.let { ErrorCard(it) }
         }
     }
 }
@@ -149,10 +149,11 @@ private fun CheckMobileNetworkButton(
 ) {
     Button(
         onClick = onClick,
+        shape = MaterialTheme.shapes.medium,
         enabled = !isChecking,
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 64.dp),
+            .heightIn(min = 52.dp),
     ) {
         if (isChecking) {
             CircularProgressIndicator(
@@ -160,7 +161,7 @@ private fun CheckMobileNetworkButton(
                     .padding(end = 10.dp)
                     .size(18.dp),
                 strokeWidth = 2.dp,
-                color = MaterialTheme.colorScheme.onPrimary,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(stringResource(R.string.home_check_button_running))
         } else {

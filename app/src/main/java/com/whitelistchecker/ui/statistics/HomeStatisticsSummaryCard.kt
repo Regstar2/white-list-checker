@@ -1,9 +1,9 @@
 package com.whitelistchecker.ui.statistics
 
+import io.github.regstar2.designsystem.RegstarButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -75,12 +75,11 @@ fun HomeStatisticsSummaryCard(
                         stringResource(R.string.statistics_binary_samples),
                         uiState.binarySamples.toString(),
                     )
-                    Button(
+                    RegstarButton(
+                        text = stringResource(R.string.statistics_open_screen),
                         onClick = onOpenStatistics,
                         modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.statistics_open_screen))
-                    }
+                    )
                 }
             }
         }

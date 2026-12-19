@@ -1,5 +1,7 @@
 package com.whitelistchecker.ui.about
 
+import io.github.regstar2.designsystem.RegstarButton
+import io.github.regstar2.designsystem.RegstarButtonVariant
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -10,11 +12,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -88,7 +88,9 @@ fun AboutScreen(
         }
 
         AppCard(title = stringResource(R.string.feedback_section_title)) {
-            OutlinedButton(
+            RegstarButton(
+                text = stringResource(R.string.feedback_report_bug),
+                variant = RegstarButtonVariant.Secondary,
                 onClick = {
                     openFeedbackForm(
                         context = context,
@@ -97,11 +99,11 @@ fun AboutScreen(
                     )
                 },
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.feedback_report_bug))
-            }
+            )
 
-            OutlinedButton(
+            RegstarButton(
+                text = stringResource(R.string.feedback_request_feature),
+                variant = RegstarButtonVariant.Secondary,
                 onClick = {
                     openFeedbackForm(
                         context = context,
@@ -110,9 +112,7 @@ fun AboutScreen(
                     )
                 },
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.feedback_request_feature))
-            }
+            )
 
             Text(
                 text = stringResource(R.string.feedback_section_hint),
@@ -179,14 +179,14 @@ fun AboutScreen(
                         maxLines = 8,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    OutlinedButton(
+                    RegstarButton(
+                        text = stringResource(R.string.update_open_release),
+                        variant = RegstarButtonVariant.Secondary,
                         onClick = {
                             openOfficialRelease(context, updateUiState.release.pageUrl)
                         },
                         modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.update_open_release))
-                    }
+                    )
                 }
                 is AppUpdateUiState.Error -> {
                     Text(
@@ -197,13 +197,12 @@ fun AboutScreen(
                 }
             }
 
-            Button(
+            RegstarButton(
+                text = stringResource(R.string.update_check_button),
                 onClick = onCheckForUpdates,
                 enabled = updateUiState != AppUpdateUiState.Checking,
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.update_check_button))
-            }
+            )
 
             Text(
                 text = stringResource(R.string.update_source_hint),

@@ -1,12 +1,12 @@
 package com.whitelistchecker.ui.notifications
 
+import io.github.regstar2.designsystem.RegstarButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -121,19 +121,17 @@ fun TelegramWorkerSetupScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Button(
+            RegstarButton(
+                text = stringResource(R.string.notifications_test_worker),
                 onClick = onTestWorker,
                 enabled = !uiState.isTestingTelegram,
                 modifier = Modifier.weight(1f),
-            ) {
-                Text(stringResource(R.string.notifications_test_worker))
-            }
-            Button(
+            )
+            RegstarButton(
+                text = stringResource(R.string.notifications_save_settings),
                 onClick = onSaveTelegramSettings,
                 modifier = Modifier.weight(1f),
-            ) {
-                Text(stringResource(R.string.notifications_save_settings))
-            }
+            )
         }
         if (uiState.isTestingTelegram) {
             CircularProgressIndicator()

@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -64,7 +64,8 @@ fun LastCheckResultCard(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 244.dp),
-        shape = RoundedCornerShape(8.dp),
+        shape = MaterialTheme.shapes.large,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         colors = CardDefaults.cardColors(
             containerColor = containerColor,
             contentColor = contentColor,
@@ -73,7 +74,7 @@ fun LastCheckResultCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 20.dp),
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(13.dp),
         ) {
             ResultHeader(
@@ -267,7 +268,7 @@ private fun HomeNetworkLabelUiModel.toDisplayText(): String {
 @Composable
 private fun HomeResultTone.accentColor(): Color {
     return when (this) {
-        HomeResultTone.SUCCESS -> MaterialTheme.colorScheme.primary
+        HomeResultTone.SUCCESS -> io.github.regstar2.designsystem.LocalRegstarPalette.current.success
         HomeResultTone.WARNING -> MaterialTheme.colorScheme.tertiary
         HomeResultTone.ERROR -> MaterialTheme.colorScheme.error
         HomeResultTone.NEUTRAL -> MaterialTheme.colorScheme.primary

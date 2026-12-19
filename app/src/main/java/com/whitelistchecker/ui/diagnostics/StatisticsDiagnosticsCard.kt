@@ -1,5 +1,7 @@
 package com.whitelistchecker.ui.diagnostics
 
+import io.github.regstar2.designsystem.RegstarButton
+import io.github.regstar2.designsystem.RegstarButtonVariant
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +17,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -53,14 +54,14 @@ fun StatisticsDiagnosticsSection(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                OutlinedButton(
+                RegstarButton(
+                    text = stringResource(R.string.statistics_diagnostics_load),
+                    variant = RegstarButtonVariant.Secondary,
                     onClick = onLoad,
                     modifier = Modifier
                         .fillMaxWidth()
                         .defaultMinSize(minHeight = 48.dp),
-                ) {
-                    Text(stringResource(R.string.statistics_diagnostics_load))
-                }
+                )
             }
         }
         StatisticsDiagnosticsUiState.Loading -> {
@@ -89,14 +90,14 @@ fun StatisticsDiagnosticsSection(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                OutlinedButton(
+                RegstarButton(
+                    text = stringResource(R.string.statistics_retry),
+                    variant = RegstarButtonVariant.Secondary,
                     onClick = onLoad,
                     modifier = Modifier
                         .fillMaxWidth()
                         .defaultMinSize(minHeight = 48.dp),
-                ) {
-                    Text(stringResource(R.string.statistics_retry))
-                }
+                )
             }
         }
         is StatisticsDiagnosticsUiState.Content -> {
@@ -285,15 +286,15 @@ private fun StatisticsDiagnosticsDetails(
 
         RebuildStateContent(rebuildState = rebuildState)
 
-        OutlinedButton(
+        RegstarButton(
+            text = stringResource(R.string.statistics_rebuild_action),
+            variant = RegstarButtonVariant.Secondary,
             onClick = onRebuildClick,
             enabled = rebuildState !is RebuildStatisticsUiState.Running,
             modifier = Modifier
                 .fillMaxWidth()
                 .defaultMinSize(minHeight = 48.dp),
-        ) {
-            Text(stringResource(R.string.statistics_rebuild_action))
-        }
+        )
     }
 }
 

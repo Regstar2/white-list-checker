@@ -1,5 +1,6 @@
 package com.whitelistchecker.ui.notifications
 
+import io.github.regstar2.designsystem.RegstarButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -143,15 +144,14 @@ fun TelegramRecipientDiscoveryScreen(
                     }
                 }
             }
-            Button(
+            RegstarButton(
+                text = stringResource(R.string.notifications_add_selected),
                 onClick = {
                     selectedCandidate?.let(onAddRecipient)
                 },
                 enabled = selectedCandidate != null && !isBusy,
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.notifications_add_selected))
-            }
+            )
         }
     }
 }

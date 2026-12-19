@@ -1,5 +1,6 @@
 package com.whitelistchecker.ui.notifications
 
+import io.github.regstar2.designsystem.RegstarButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -100,9 +101,11 @@ fun LocalNotificationsScreen(
         }
 
         if (showPermissionButton) {
-            Button(onClick = onRequestPermission, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.notifications_allow_permission))
-            }
+            RegstarButton(
+                text = stringResource(R.string.notifications_allow_permission),
+                onClick = onRequestPermission,
+                modifier = Modifier.fillMaxWidth(),
+            )
         } else {
             Button(
                 onClick = onSendLocalTest,
